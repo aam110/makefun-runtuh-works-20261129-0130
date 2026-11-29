@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUNTUH WORKS — 12 Parts · 5 Tools · 4 Arenas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">RUNTUH <span>WORKS</span></div>
+  <div class="tagline">12 Parts · 5 Tools · 4 Arenas — sandbox fisika 2D: bangun, goyangkan, runtuhkan</div>
+  <div class="score-chip">STABILITAS <b id="score-stability">100%</b></div>
+</header>
+<main>
+  <aside id="toolbar">
+    <h2>TOOLBAR BANGUN</h2>
+    <div class="tool-list">
+      <button class="tool-btn active" data-tool="beam"><span class="ico">━</span>Beam<span class="cnt">×12</span><span class="key">1</span></button>
+      <button class="tool-btn" data-tool="plank"><span class="ico">▭</span>Plank<span class="cnt">×8</span><span class="key">2</span></button>
+      <button class="tool-btn" data-tool="rope"><span class="ico">～</span>Rope<span class="cnt">×6</span><span class="key">3</span></button>
+      <button class="tool-btn" data-tool="spring"><span class="ico">∿</span>Spring<span class="cnt">×3</span><span class="key">4</span></button>
+      <button class="tool-btn" data-tool="wheel"><span class="ico">○</span>Wheel<span class="cnt">×4</span><span class="key">5</span></button>
+      <button class="tool-btn" data-tool="anchor"><span class="ico">▼</span>Anchor<span class="cnt">×4</span><span class="key">6</span></button>
+      <button class="tool-btn" data-tool="motor"><span class="ico">◉</span>Motor<span class="cnt">×2</span><span class="key">7</span></button>
+      <button class="tool-btn" data-tool="balloon"><span class="ico">◍</span>Balloon<span class="cnt">×2</span><span class="key">8</span></button>
+      <button class="tool-btn" data-tool="erase"><span class="ico">✕</span>Erase<span class="cnt">∞</span><span class="key">9</span></button>
+    </div>
+    <h2>MATERIAL</h2>
+    <div class="mat-list">
+      <button class="mat-btn active" data-mat="wood"><span class="dot wood"></span>Kayu</button>
+      <button class="mat-btn" data-mat="steel"><span class="dot steel"></span>Baja</button>
+      <button class="mat-btn" data-mat="rubber"><span class="dot rubber"></span>Karet</button>
+    </div>
+    <h2>TEGANGAN (HEAT)</h2>
+    <div class="heat"><span class="h0"></span><span class="h1"></span><span class="h2"></span></div>
+    <div class="heat-labels"><span>Aman</span><span>Panas</span><span>Putus!</span></div>
+    <p class="tip">Seret dari satu joint ke joint lain untuk menyambung. Klik kosong menaruh joint baru.</p>
+  </aside>
+  <section id="stage-wrap">
+    <div class="arena-tabs">
+      <button class="arena-tab active" data-arena="merapi">1 · Menara Merapi</button>
+      <button class="arena-tab" data-arena="brantas">2 · Jembatan Brantas</button>
+      <button class="arena-tab" data-arena="pantai">3 · Landasan Pantai</button>
+      <button class="arena-tab" data-arena="gudang">4 · Gudang Runtuh</button>
+    </div>
+    <canvas id="stage" width="860" height="660"></canvas>
+    <div class="stage-bar">
+      <button id="play-btn">❚❚ Jeda</button>
+      <button id="quake-btn">GEMPA!</button>
+      <button id="reset-btn">Reset</button>
+      <label>Angin <input id="wind-range" type="range" min="-300" max="300" value="0"></label>
+      <label>Gravitasi <input id="gravity-range" type="range" min="400" max="2400" value="1400"></label>
+      <div class="meter"><div id="quake-meter"></div></div>
+      <span id="quake-label">GEMPA 0.0 SR</span>
+    </div>
+  </section>
+  <aside id="hud">
+    <h2>ARENA</h2>
+    <div id="arena-name">Menara Merapi</div>
+    <div id="arena-goal">Menara berdiri setelah gempa 8,2 SR</div>
+    <h2>SKOR &amp; SISTEM</h2>
+    <div class="kv"><span>Stabilitas</span><b id="score-stability2">100%</b></div>
+    <div class="kv"><span>Sambungan putus</span><b id="score-broken">0</b></div>
+    <div class="kv"><span>Waktu sim</span><b id="score-time">0.0 dtk</b></div>
+    <div class="kv"><span>Angin</span><b id="wind-label">ANGIN 0 px/dtk</b></div>
+    <h2>MINIMAP</h2>
+    <canvas id="minimap" width="220" height="90"></canvas>
+    <h2>KAMPANYE — 4 ARENA</h2>
+    <ul class="campaign">
+      <li><b>1 · Menara Merapi</b><span class="stars">★★★☆</span></li>
+      <li><b>2 · Jembatan Brantas</b><span class="stars">★★☆☆</span></li>
+      <li><b>3 · Landasan Pantai</b><span class="stars">★★☆☆</span></li>
+      <li><b>4 · Gudang Runtuh</b><span class="stars">★☆☆☆</span></li>
+    </ul>
+    <h2>LEGENDA</h2>
+    <ul class="legend">
+      <li><span class="lg vec"></span>Vektor kecepatan</li>
+      <li><span class="lg com"></span>Pusat massa</li>
+      <li><span class="lg load"></span>Jalur beban</li>
+      <li><span class="lg hot"></span>Tegangan panas</li>
+    </ul>
+  </aside>
+</main>
+<footer>1–9 alat · Spasi jeda · G gempa · R reset · Klik letak, seret sambung · Suara: oscillator WebAudio</footer>
+<div id="results" class="hidden">
+  <div class="res-card">
+    <h2 id="res-title">HASIL UJI — MENARA MERAPI</h2>
+    <div id="res-score">872</div>
+    <div id="res-medal">MEDALI EMAS</div>
+    <div id="res-rating">RATING STRUKTUR A</div>
+    <p id="res-stability">Stabilitas struktur: 94% · Runtuh: 2 sambungan</p>
+    <div class="res-btns"><button id="results-next">Arena berikut</button><button id="results-close">Tutup</button></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
